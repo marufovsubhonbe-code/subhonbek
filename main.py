@@ -69,6 +69,7 @@ def korish():
         print("thanks 😇")
 
     conn.cursor()
+
     
 
 def ozgartirish():
@@ -178,3 +179,4 @@ def hammasi():
 
             print("siz nito'g'ri raqam kiritdingiz")
 hammasi()
+
