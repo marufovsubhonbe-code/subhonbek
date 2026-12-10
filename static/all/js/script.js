@@ -18,28 +18,50 @@ const FALLBACK_PROJECTS = [
   {
     title: "E-commerce API",
     description: "Mahsulotlar, buyurtmalar va to'lov tizimi bilan to'liq REST API. JWT autentifikatsiya.",
-    category: "api", emoji: "🛒", tags: ["Node.js", "PostgreSQL", "JWT"],
-    github: "https://github.com/username/ecommerce-api", demo: "",
+   category: "api", icon: "cart",
+    github: "https://github.com/marufovsubhonbe-code/suhonbek", demo: "",
   },
   {
     title: "Blog Platform",
     description: "Maqolalar, izohlar va foydalanuvchi rollari bilan blog platformasi.",
-    category: "web", emoji: "📝", tags: ["Express", "MongoDB", "HTML/CSS"],
-    github: "https://github.com/username/blog", demo: "#",
+    category: "web", icon: "blog",
+    github: "https://github.com/marufovsubhonbe-code/suhonbek", demo: "#",
   },
   {
     title: "Telegram Bot",
     description: "Foydalanuvchilarga avtomatik xizmat ko'rsatuvchi Telegram bot va admin panel.",
-    category: "bot", emoji: "🤖", tags: ["Node.js", "Telegraf", "Redis"],
-    github: "https://github.com/username/tg-bot", demo: "",
+    category: "bot", icon: "bot",
+    github: "https://github.com/marufovsubhonbe-code/suhonbek", demo: "",
   },
   {
     title: "Todo REST API",
     description: "CRUD operatsiyalari, validatsiya va Swagger hujjatlari bilan oddiy, toza API.",
-    category: "api", emoji: "✅", tags: ["Express", "MySQL", "Swagger"],
-    github: "https://github.com/username/todo-api", demo: "",
+    category: "api", icon: "todo",
+    github: "https://github.com/marufovsubhonbe-code/suhonbek", demo: "",
   },
 ];
+const PROJECT_ICONS = {
+  cart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="9" cy="21" r="1"/>
+    <circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+  </svg>`,
+
+  blog: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 2v6h6M8 13h8M8 17h8"/>
+  </svg>`,
+
+  bot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="7" width="18" height="14" rx="3"/>
+    <path d="M12 3v4M8 12h.01M16 12h.01M9 17h6"/>
+  </svg>`,
+
+  todo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="3" width="18" height="18" rx="3"/>
+    <path d="m8 12 3 3 5-6"/>
+  </svg>`
+};
 
 /* ============ HELPERS ============ */
 const $ = (s, el = document) => el.querySelector(s);
@@ -142,12 +164,35 @@ const safeURL = (u) => (/^(https?:\/\/|#|\/)/i.test(u || "") ? u : "");
   $$(".reveal").forEach((el) => io.observe(el));
 })();
 
+const project_icons = {
+  cart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="9" cy="21" r="1"/>
+    <circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+  </svg>`,
+
+  blog: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 2v6h6M8 13h8M8 17h8"/>
+  </svg>`,
+
+  bot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="7" width="18" height="14" rx="3"/>
+    <path d="M12 3v4M8 12h.01M16 12h.01M9 17h6"/>
+  </svg>`,
+
+  todo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="3" width="18" height="18" rx="3"/>
+    <path d="m8 12 3 3 5-6"/>
+  </svg>`
+};
 /* ============ PROJECTS ============ */
 (function projects() {
   const grid = $("#projects-grid");
   const status = $("#projects-status");
   const filters = $("#filters");
   let all = [];
+  
 
   const gradients = [
     "linear-gradient(135deg,#7c5cff33,#00d4ff33)",
@@ -168,7 +213,9 @@ const safeURL = (u) => (/^(https?:\/\/|#|\/)/i.test(u || "") ? u : "");
         const gh = safeURL(p.github), demo = safeURL(p.demo);
         return `
         <article class="project" style="animation-delay:${i * 80}ms">
-          <div class="project__thumb" style="background:${gradients[i % gradients.length]}">${escapeHTML(p.emoji || "🚀")}</div>
+          <div class="project__thumb" style="background:${gradients[i % gradients.length]}">
+  ${PROJECT_ICONS[p.icon] || PROJECT_ICONS.cart}
+</div>
           <div class="project__body">
             <h3>${escapeHTML(p.title)}</h3>
             <p>${escapeHTML(p.description)}</p>

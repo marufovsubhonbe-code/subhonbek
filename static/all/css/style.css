@@ -302,3 +302,15 @@ img { max-width: 100%; display: block; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+.project__thumb svg {
+    width: 52px;
+    height: 52px;
+    color: white;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .3s ease;
+}
+
+.project:hover .project__thumb svg {
+    transform: scale(1.15);
+}
