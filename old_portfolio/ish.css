@@ -1,0 +1,164 @@
+body{
+background-color: #402ca8e1;
+}
+/* About Me asosiy blok */
+.card {
+    background: #111827;
+    border: 1px solid #263b59;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Rasm */
+.card img {
+    border: 2px solid #38bdf8;
+    border-radius: 28px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.18);
+}
+
+/* Matn */
+.card p {
+    color: #cbd5e1;
+    font-size: 19px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* About Me sarlavhasi */
+.card h1 {
+    color: #38bdf8;
+    font-size: 30px;
+}
+
+/* Ism yozilgan sarlavha */
+.name {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 18px 28px;
+    text-align: center;
+}
+
+/* Rasmga hover */
+.card img:hover {
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.3);
+    transition: 0.3s;
+}
+
+.hobbies {
+    width: 90%;
+    margin: 50px auto;
+    padding: 40px;
+    background: #1e1b4b;
+    border: 1px solid #6366f1;
+    border-radius: 25px;
+    color: white;
+}
+
+.hobbies h1 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.hobbies h1 span {
+    color: #38bdf8;
+}
+
+.hobby-subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 25px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-7px);
+    border-color: #38bdf8;
+    box-shadow: 0 8px 25px #38bdf820;
+}
+
+.hobby-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hobby-card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.hobby-card p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Telefon uchun */
+@media (max-width: 800px) {
+    .hobby-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hobbies {
+        padding: 20px;
+    }
+}
+
+.telegram-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 30px;
+    background: #229ED9;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+
+    border-radius: 12px;
+    border: 1px solid #38bdf8;
+
+    box-shadow: 0 5px 20px #229ed940;
+    transition: 0.3s;
+}
+
+.telegram-btn:hover {
+    background: #168ac0;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #229ed960;
+}
+
+.telegram-btn span {
+    font-size: 23px;
+}
+.me{
+    border-radius: 100px;
+    
+}
