@@ -332,3 +332,248 @@ const project_icons = {
 
 /* ============ FOOTER YEAR ============ */
 $("#year").textContent = new Date().getFullYear();
+
+/* CUSTOM MOUSE FOLLOWER */
+(function mouseFollower() {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+
+    const ring = document.createElement("div");
+    ring.className = "cursor-ring";
+
+    document.body.append(dot, ring);
+
+    let x = 0, y = 0;
+
+    document.addEventListener("mousemove", (e) => {
+        x = e.clientX;
+        y = e.clientY;
+
+        dot.style.transform =
+            `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+    });
+
+    document.addEventListener("mouseover", (e) => {
+        ring.classList.toggle(
+            "active",
+            !!e.target.closest("a, button, input, textarea")
+        );
+    });
+})();
+
+/* ============ MULTI LANGUAGE ============ */
+
+(function languageSwitcher() {
+  const select = document.querySelector("#languageSelect");
+  if (!select) {
+    console.error("languageSelect topilmadi!");
+    return;
+  }
+
+  const translations = {
+    uz: {
+      nav: ["Bosh sahifa", "Men haqimda", "Ko'nikmalar", "Loyihalar", "Aloqa"],
+      badge: "Yangi loyihalar uchun ochiqman",
+      hero: "Salom, men <span class='grad'>Ma'rufov Subhonbek</span>",
+      lead: "Mustahkam, tez va xavfsiz backend tizimlar yarataman. API, ma'lumotlar bazasi va server arxitekturasi — mening asosiy yo'nalishim.",
+      projectsBtn: "Loyihalarni ko'rish",
+      contactBtn: "Bog'lanish",
+      aboutEyebrow: "Men haqimda",
+      aboutTitle: "Kod orqasidagi inson",
+      about: [
+        "Men backend dasturchiman. Murakkab muammolarni oddiy va tushunarli yechimlarga aylantirishni yaxshi ko'raman. Har bir loyihada tezlik, xavfsizlik va toza kod tamoyillariga amal qilaman.",
+        "Hozir o'qiyapman va doimo yangi texnologiyalarni o'rganyapman. Jamoada ishlash va g'oyalarni amalga oshirish menga yoqadi."
+      ],
+      skillsEyebrow: "Ko'nikmalar",
+      skillsTitle: "Men ishlatadigan texnologiyalar",
+      projectsEyebrow: "Loyihalar",
+      projectsTitle: "Mening ishlarim",
+      filters: ["Hammasi", "API", "Web", "Bot"],
+      contactEyebrow: "Aloqa",
+      contactTitle: "Keling, birga ishlaymiz",
+      contactText: "Loyiha taklifingiz yoki savolingiz bormi? Xabar qoldiring — tez orada javob beraman.",
+      labels: ["Ismingiz", "Email", "Xabar"],
+      namePlaceholder: "Ismingizni kiriting",
+      messagePlaceholder: "Xabaringiz...",
+      send: "Yuborish",
+      footer: "Barcha huquqlar himoyalangan.",
+      top: "Tepaga ↑"
+    },
+
+    en: {
+      nav: ["Home", "About Me", "Skills", "Projects", "Contact"],
+      badge: "Available for new projects",
+      hero: "Hello, I'm <span class='grad'>Subhonbek Marufov</span>",
+      lead: "I build reliable, fast and secure backend systems. APIs, databases and server architecture are my main focus.",
+      projectsBtn: "View Projects",
+      contactBtn: "Contact Me",
+      aboutEyebrow: "About Me",
+      aboutTitle: "The Person Behind the Code",
+      about: [
+        "I'm a backend developer. I enjoy turning complex problems into simple and understandable solutions. I focus on performance, security and clean code in every project.",
+        "I'm currently studying and constantly learning new technologies. I enjoy teamwork and turning ideas into reality."
+      ],
+      skillsEyebrow: "Skills",
+      skillsTitle: "Technologies I Use",
+      projectsEyebrow: "Projects",
+      projectsTitle: "My Work",
+      filters: ["All", "API", "Web", "Bot"],
+      contactEyebrow: "Contact",
+      contactTitle: "Let's Work Together",
+      contactText: "Have a project idea or a question? Leave a message — I'll get back to you soon.",
+      labels: ["Your Name", "Email", "Message"],
+      namePlaceholder: "Enter your name",
+      messagePlaceholder: "Your message...",
+      send: "Send Message",
+      footer: "All rights reserved.",
+      top: "Back to top ↑"
+    },
+
+    ru: {
+      nav: ["Главная", "Обо мне", "Навыки", "Проекты", "Контакты"],
+      badge: "Открыт для новых проектов",
+      hero: "Привет, я <span class='grad'>Субхонбек Маруфов</span>",
+      lead: "Я создаю надёжные, быстрые и безопасные backend-системы. API, базы данных и серверная архитектура — мои основные направления.",
+      projectsBtn: "Посмотреть проекты",
+      contactBtn: "Связаться",
+      aboutEyebrow: "Обо мне",
+      aboutTitle: "Человек за кодом",
+      about: [
+        "Я backend-разработчик. Мне нравится превращать сложные задачи в простые и понятные решения. В каждом проекте я уделяю внимание скорости, безопасности и чистому коду.",
+        "Сейчас я учусь и постоянно изучаю новые технологии. Мне нравится работать в команде и воплощать идеи в жизнь."
+      ],
+      skillsEyebrow: "Навыки",
+      skillsTitle: "Технологии, которые я использую",
+      projectsEyebrow: "Проекты",
+      projectsTitle: "Мои работы",
+      filters: ["Все", "API", "Web", "Бот"],
+      contactEyebrow: "Контакты",
+      contactTitle: "Давайте работать вместе",
+      contactText: "Есть идея проекта или вопрос? Оставьте сообщение — я скоро отвечу.",
+      labels: ["Ваше имя", "Email", "Сообщение"],
+      namePlaceholder: "Введите ваше имя",
+      messagePlaceholder: "Ваше сообщение...",
+      send: "Отправить",
+      footer: "Все права защищены.",
+      top: "Наверх ↑"
+    }
+  };
+
+  function applyLanguage(lang) {
+    const t = translations[lang] || translations.uz;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll(".nav__links a").forEach((el, i) => {
+      if (t.nav[i]) el.textContent = t.nav[i];
+    });
+
+    const put = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+
+    put(".hero .badge", t.badge);
+    const hero = document.querySelector(".hero h1");
+    if (hero) hero.innerHTML = t.hero;
+
+    put(".hero .lead", t.lead);
+
+    const cta = document.querySelectorAll(".hero__cta a");
+    if (cta[0]) cta[0].textContent = t.projectsBtn;
+    if (cta[1]) cta[1].textContent = t.contactBtn;
+
+    put("#about .eyebrow", t.aboutEyebrow);
+    put("#about h2", t.aboutTitle);
+
+    document.querySelectorAll(".about__text > p").forEach((el, i) => {
+      if (t.about[i]) el.textContent = t.about[i];
+    });
+
+    put("#skills .eyebrow", t.skillsEyebrow);
+    put("#skills h2", t.skillsTitle);
+
+    put("#projects .eyebrow", t.projectsEyebrow);
+    put("#projects h2", t.projectsTitle);
+
+    document.querySelectorAll("#filters .chip").forEach((el, i) => {
+      if (t.filters[i]) el.textContent = t.filters[i];
+    });
+
+    put("#contact .eyebrow", t.contactEyebrow);
+    put("#contact h2", t.contactTitle);
+    put(".contact__info > p", t.contactText);
+
+    const labels = document.querySelectorAll("#contactForm label");
+    labels.forEach((el, i) => {
+      if (t.labels[i]) el.textContent = t.labels[i];
+    });
+
+    const name = document.querySelector("#name");
+    const message = document.querySelector("#message");
+
+    if (name) name.placeholder = t.namePlaceholder;
+    if (message) message.placeholder = t.messagePlaceholder;
+
+    put("#submitBtn", t.send);
+
+    const footer = document.querySelector(".footer p");
+    if (footer) {
+      const year = document.querySelector("#year")?.textContent || new Date().getFullYear();
+      footer.innerHTML = `© ${year} Ma'rufov Subhonbek. ${t.footer}`;
+    }
+
+    put(".to-top", t.top);
+
+    // Dynamic project cards
+    const projectTranslations = {
+      uz: [
+        ["E-commerce API", "Mahsulotlar, buyurtmalar va to'lov tizimi bilan to'liq REST API. JWT autentifikatsiya."],
+        ["Blog Platform", "Maqolalar, izohlar va foydalanuvchi rollari bilan blog platformasi."],
+        ["Telegram Bot", "Foydalanuvchilarga avtomatik xizmat ko'rsatuvchi Telegram bot va admin panel."],
+        ["Todo REST API", "CRUD operatsiyalari, validatsiya va Swagger hujjatlari bilan oddiy, toza API."]
+      ],
+      en: [
+        ["E-commerce API", "A complete REST API for products, orders and payments with JWT authentication."],
+        ["Blog Platform", "A blogging platform with articles, comments and user roles."],
+        ["Telegram Bot", "An automated Telegram bot with an admin panel."],
+        ["Todo REST API", "A clean API with CRUD operations, validation and Swagger documentation."]
+      ],
+      ru: [
+        ["E-commerce API", "Полноценный REST API для товаров, заказов и платежей с JWT-аутентификацией."],
+        ["Blog Platform", "Блог-платформа со статьями, комментариями и ролями пользователей."],
+        ["Telegram Bot", "Telegram-бот с автоматическим обслуживанием пользователей и панелью администратора."],
+        ["Todo REST API", "Чистый API с CRUD-операциями, валидацией и документацией Swagger."]
+      ]
+    };
+
+    document.querySelectorAll(".project").forEach(card => {
+      const title = card.querySelector("h3");
+      const desc = card.querySelector("p");
+      if (!title || !desc) return;
+
+      const index = [
+        "E-commerce API",
+        "Blog Platform",
+        "Telegram Bot",
+        "Todo REST API"
+      ].indexOf(title.textContent);
+
+      if (index >= 0) {
+        title.textContent = projectTranslations[lang][index][0];
+        desc.textContent = projectTranslations[lang][index][1];
+      }
+    });
+  }
+
+  select.addEventListener("change", () => {
+    applyLanguage(select.value);
+  });
+
+  applyLanguage(select.value || "uz");
+})();
