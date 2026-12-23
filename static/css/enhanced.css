@@ -11,7 +11,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -369,15 +369,39 @@ textarea:focus-visible {
   background: #0b0b0d;
 }
 
+#footer .social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  float: none;
+  padding: 0;
+}
+
+#footer .social-icons li {
+  float: none;
+  margin: 0;
+}
+
 #footer .social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 42px;
   height: 42px;
-  line-height: 40px;
+  line-height: 1;
   border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 #footer .social-icons a:hover {
   border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
 }
 
 @keyframes exo-enter {

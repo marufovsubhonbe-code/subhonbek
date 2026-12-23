@@ -8,4 +8,4 @@ admin.site.register(models.Men_haqimda)
 admin.site.register(models.Kasb_rasm)
 admin.site.register(models.again_logo)
 admin.site.register(models.Ulanish)
-
+admin.site.register(models.Menga_ulanish)

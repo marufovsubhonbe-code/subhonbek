@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>EXO - Personal Portfolio Template</title>
+	<title>Ma'rufov Subhonbek</title>
 	<link rel="icon" href="data:,">
 	<!-- Include the site stylesheet -->
 	<link href="https://fonts.googleapis.com/css?family=Dosis:800" rel="stylesheet">
@@ -44,12 +44,12 @@
 			<!-- Nav of the page -->
 			<nav id="nav">
 				<ul class="list-unstyled text-uppercase">
-					<li><a href="#Hush kelibsiz">Hush kelibsiz</a></li>
-					<li><a href="#ish">Ish</a></li>
-					<li><a href="#Haqida">Haqida</a></li>
-					<li><a href="#servis">servis</a></li>
+					<li><a href="#Welcome">Hush kelibsiz</a></li>
+					<li><a href="#works">Ish</a></li>
+					<li><a href="#about">Haqida</a></li>
+					<li><a href="#services">servis</a></li>
 					<li><a href="#qobiliyat">Qobiliyat</a></li>
-					<li><a href="#ulanish">ulanish</a></li>
+					<li><a href="#contact">ulanish</a></li>
 				</ul>
 			</nav>
 		</header>
@@ -61,7 +61,7 @@
 					<div class="row">
 						<!-- content of the banner -->
 						<div class="col-xs-12 col-sm-5 caption">
-							<h1 class="text-uppercase" data-heading="MARTIN JONES">{{ herro.title|default:"EXO" }} <span class="orange">{{ herro.subtitle|default:"Portfolio" }}</span></h1>
+							<h1 class="text-uppercase" data-heading="MARTIN JONES">{{ herro.title }} <span class="orange">{{ herro.subtitle }}</span></h1>
 							<p>Men Subhonbekman. Python dasturlash va Backend dasturlashga qiziqaman. Django yordamida zamonaviy veb-ilovalar yaratish, yangi texnologiyalarni o‘rganish va murakkab muammolarga yechim topishni yoqtiraman. Maqsadim — kuchli dasturchi bo‘lib, foydali va innovatsion loyihalar yaratish.</p>
 						</div>
 						<div class="col-xs-12 col-sm-7">
@@ -78,28 +78,60 @@
 				<div class="container">
 					<div class="row">
 						<div class="col-xs-12">
-							<h2 class="heading text-uppercase" data-heading="works">Men qilgan ishlarim va jamoamim</h2>
+							<h2 class="heading text-uppercase" data-heading="works">Men qilgan ishlarim va jamoim</h2>
 						</div>
-						{% for i in qilganlarim %}
+						{% if qilganlarim %}
+						{% with i=qilganlarim %}
+						{% if i.rasm %}
 						<div class="col-xs-12 col-sm-4">
 							<figure class="product-img overlay">
-								{% if i.rasm %}
 								<img src="{{ i.rasm.url }}" class="img-responsive" alt="{{ i.malumot }}">
-								{% endif %}
-								{% if i.jamoa_rasm %}
-								<img src="{{ i.jamoa_rasm.url }}" class="img-responsive" alt="{{ i.malumot }} jamoa">
-								{% endif %}
 								<figcaption class="txt-holder text-capitalize">
 									<h3><a href="#">{{ i.malumot }}</a></h3>
 									<a href="#" class="icon fas fa-plus"></a>
 								</figcaption>
 							</figure>
 						</div>
-						{% empty %}
+						{% endif %}
+						{% if i.jamoa_rasm %}
+						<div class="col-xs-12 col-sm-4">
+							<figure class="product-img overlay">
+								<img src="{{ i.jamoa_rasm.url }}" class="img-responsive" alt="{{ i.malumot }}">
+								<figcaption class="txt-holder text-capitalize">
+									<h3><a href="#">{{ i.malumot }}</a></h3>
+									<a href="#" class="icon fas fa-plus"></a>
+								</figcaption>
+							</figure>
+						</div>
+						{% endif %}
+						{% if i.rasm_3 %}
+						<div class="col-xs-12 col-sm-4">
+							<figure class="product-img overlay">
+								<img src="{{ i.rasm_3.url }}" class="img-responsive" alt="{{ i.malumot }}">
+								<figcaption class="txt-holder text-capitalize">
+									<h3><a href="#">{{ i.malumot }}</a></h3>
+									<a href="#" class="icon fas fa-plus"></a>
+								</figcaption>
+							</figure>
+						</div>
+						{% endif %}
+						{% if not i.rasm and not i.jamoa_rasm and not i.rasm_3 %}
+						<div class="col-xs-12 col-sm-4">
+							<figure class="product-img overlay">
+								<div class="work-card-img--empty" style="min-height:220px;display:flex;align-items:center;justify-content:center;background:#1a1a1a;color:#777;">Rasm qo'yish uchun</div>
+								<figcaption class="txt-holder text-capitalize">
+									<h3><a href="#">{{ i.malumot }}</a></h3>
+									<a href="#" class="icon fas fa-plus"></a>
+								</figcaption>
+							</figure>
+						</div>
+						{% endif %}
+						{% endwith %}
+						{% else %}
 						<div class="col-xs-12">
 							<p>Hozircha ma'lumot yo'q.</p>
 						</div>
-						{% endfor %}
+						{% endif %}
 					</div>
 				</div>
 			</section>
@@ -198,7 +230,7 @@
 				
 
 			<!-- Resume sec of the page -->
-			<section class="resume-sec">
+			<section class="resume-sec" id="qobiliyat">
 				<div class="container">
 					<div class="row">
 						<div class="col-xs-12">
@@ -323,7 +355,7 @@
 						<div class="col-xs-12 col-md-5 col-md-offset-6">
 							<!-- contact form of the page -->
 							<div class="contact-form">
-								<form id="contactForm" data-toggle="validator">
+								<form method="POST">{% csrf_token %}
 									<fieldset>
 										<div class="form-group">
 											<label for="text">Your name:</label>
@@ -338,7 +370,7 @@
 											<textarea class="form-control" id="txtmessage" name="message" placeholder="Write your message here" required data-error="NEW ERROR MESSAGE"></textarea>
 										</div>
 										<div id="msgSubmit" class="form-message hidden" role="status" aria-live="polite"></div>
-										<button type="submit" class="btn-primary text-capitalize" id="form-submit">send message</button>
+										<button type="submit" class="btn-primary text-capitalize">send message</button>
 									</fieldset>
 								</form>
 							</div>
@@ -357,11 +389,10 @@
 					<div class="col-xs-12 col-sm-6">
 						<!-- social icons of the page -->
 						<ul class="list-unstyled social-icons">
-							<li><a href="#" class="fab fa-facebook-f"></a></li>
-							<li><a href="#" class="fab fa-twitter"></a></li>
-							<li><a href="#" class="fab fa-google-plus-g"></a></li>
-							<li><a href="#" class="fab fa-linkedin-in"></a></li>
-							<li><a href="#" class="fab fa-pinterest-p"></a></li>
+							<li><a href="https://www.instagram.com/mr.marufov.09/" target="_blank" rel="noopener noreferrer" class="fab fa-instagram" aria-label="Instagram" title="Instagram"></a></li>
+							<li><a href="https://t.me/Marufov_Subhonbek" target="_blank" rel="noopener noreferrer" class="fab fa-telegram-plane" aria-label="Telegram" title="Telegram"></a></li>
+							<li><a href="mailto:msubhonbe@gmail.com" class="fas fa-envelope" aria-label="Gmail" title="msubhonbe@gmail.com"></a></li>
+							<li><a href="https://github.com/marufovsubhonbe-code" target="_blank" rel="noopener noreferrer" class="fab fa-github" aria-label="GitHub" title="GitHub"></a></li>
 						</ul>
 					</div>
 				</div>
